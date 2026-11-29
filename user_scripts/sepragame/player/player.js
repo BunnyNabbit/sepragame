@@ -383,7 +383,7 @@ Game.on("playerJoin", async (p) => {
 
 		var guiChanges = [] // Optimize sending gui changes like energy and stamina
 
-		if (p.energy < 100 && p.energyRegen == true) {
+		if (p.energy < 100) {
 			p.energy++
 			guiChanges.push({ type: "energy", value: p.energy })
 		}
