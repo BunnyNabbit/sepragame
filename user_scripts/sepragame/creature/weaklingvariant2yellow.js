@@ -18,7 +18,6 @@ var morphData = {
 	respawnEnergy: 100,
 	description: "replace this desctipton with something else",
 	characterModelOffsets: {
-		cameraHeight: 0.9,
 		mouth: {
 			x: 4,
 			y: 2,

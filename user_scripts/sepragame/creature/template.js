@@ -84,7 +84,6 @@ var morphData = {
 	respawnEnergy: 100,
 	description: "replace this desctipton with something else", // not used
 	characterModelOffsets: {
-		cameraHeight: 0.8, // For Brick Hill: Sets the player's height. Should be above the creature's model.
 		mouth: {
 			// Position offset of the mouth. Mainly used for particles and attacks.
 			x: 2,

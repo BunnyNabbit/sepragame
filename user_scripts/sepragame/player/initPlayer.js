@@ -142,7 +142,6 @@ function playerFunctions(p) {
 		p.guiSelectSlot(1)
 		p.currentCreature = verify
 		p.setSpeed(p.currentCreature.speed)
-		p.setScale(new Vector3(0, 0, p.currentCreature.characterModelOffsets.cameraHeight))
 		p.maxHealth = p.currentCreature.hp
 		p.setHealth(p.currentCreature.hp)
 		p.atk1Cooldown = 0

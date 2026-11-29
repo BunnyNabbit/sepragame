@@ -41,7 +41,6 @@ var data = {
 		bite: { name: "Bite", killMessage: "killed", discordEmoji: ":crossed_swords:" },
 	},
 	characterModelOffsets: {
-		cameraHeight: 1.4,
 		mouth: {
 			x: 5,
 			y: 4,

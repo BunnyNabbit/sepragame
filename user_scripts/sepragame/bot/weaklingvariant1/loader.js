@@ -25,7 +25,6 @@ var data = {
 		atk2: attack2,
 	},
 	characterModelOffsets: {
-		cameraHeight: 0.9,
 		mouth: {
 			x: 1,
 			y: 1.2,

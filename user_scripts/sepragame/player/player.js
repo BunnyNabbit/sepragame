@@ -17,10 +17,6 @@ Game.on("playerJoin", async (p) => {
 	p.atk4OldCooldownState = false
 	p.atk5OldCooldownState = false
 
-	p.on("initialSpawn", () => {
-		p.setScale(new Vector3(0, 0, p.currentCreature.characterModelOffsets.cameraHeight))
-	})
-
 	p.on("mouseclick", () => {
 		if (!p.alive) return
 		if (p.godMode === true) {
