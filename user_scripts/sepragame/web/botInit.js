@@ -110,6 +110,8 @@ function init(playerImpostor) {
 		playerImpostor.socketio.disconnect(true)
 	}
 
+	playerImpostor.respawn = function () {}
+
 	playerImpostor.setEnvironment = function (env) {
 		if (env.skyColor) {
 			playerImpostor.socketio.emit("sky", env.skyColor)
