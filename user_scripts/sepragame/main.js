@@ -211,12 +211,7 @@ function init(VM_GLOBALS) {
 		botManager.spawnBot(botData, caller.position)
 	})
 
-	const Fruit = require("./class/fruit.js")
-
-	Game.command("fruit", (caller, creatureid) => {
-		// Spawns in a bot
-		Fruit.spawnFruit(caller.position)
-	})
+	const { PowerFruit, UnstableFruit } = require("./class/fruit.js")
 
 	randomIntFromInterval = (min, max) => {
 		return Math.floor(Math.random() * (max - min + 1) + min)
@@ -260,7 +255,7 @@ function init(VM_GLOBALS) {
 					if (canSpawn === true) {
 						let surface = await findTopSurfaceOfWorld(new Vector3(x, y, 0))
 						if (randomIntFromInterval(0, 1)) {
-							let fruit = Fruit.spawnFruit(new Vector3(x, y, surface))
+							let fruit = PowerFruit.spawnFruit(new Vector3(x, y, surface))
 							if (fruit) {
 								let fruitDespawn = setInterval(() => {
 									if (!Game.players.some((player) => Game.pointDistance3D(fruit.brick.position, player.position) < 250)) {
@@ -271,72 +266,7 @@ function init(VM_GLOBALS) {
 								}, 3000)
 							}
 						} else {
-							let fruit = Fruit.spawnFruit(new Vector3(x, y, surface), ["#ff4dff", "#ffb3ff"])
-							fruit.eat = function (creature) {
-								if (creature.isBot) {
-								} else {
-									creature.centerPrint(`Unstable energy! (4s)`, 4)
-									let hp = creature.health
-									creature.changeEnergy(30)
-									for (let index = 0; index < 4; index++) {
-										setTimeout(() => {
-											creature.changeEnergy(100)
-											soundbrick({
-												url: `/sounds/ready.flac`,
-												isGlobal: false,
-												position: creature.position,
-											})
-										}, 1000 * index)
-									}
-									for (let index = 0; index < 400; index++) {
-										setTimeout(() => {
-											let newHp = creature.health * 0.9
-											if (newHp > 1) creature.setHealth(newHp)
-										}, 10 * index)
-									}
-									setTimeout(() => {
-										creature.setHealth(hp)
-									}, 5000)
-
-									creature.changeStamina(400)
-								}
-
-								soundbrick({
-									url: `/sounds/eat/bodyexplode.flac`,
-									isGlobal: false,
-									position: creature.position,
-								})
-
-								for (let index = 0; index < 5; index++) {
-									let color = fruit.brick.color
-									setTimeout(() => {
-										const drippyPosition = new Vector3()
-										drippyPosition.x = creature.position.x + creature.currentCreature.characterModelOffsets.mouth.x * Math.sin(creature.rotation.z / debug)
-										drippyPosition.y = creature.position.y - +creature.currentCreature.characterModelOffsets.mouth.x * Math.cos(creature.rotation.z / debug)
-										drippyPosition.z = creature.position.z + creature.currentCreature.characterModelOffsets.mouth.y - 0.8
-										particleManager.emitParticle("drippy", {
-											position: drippyPosition,
-											color: color,
-											directionalForce: 0,
-											direction: 0,
-											expire: 200,
-										})
-									}, 800 * index)
-								}
-								soundbrick({
-									url: `/sounds/generalExplosion1.flac`,
-									isGlobal: false,
-									position: creature.position,
-								})
-
-								soundbrick({
-									url: `/sounds/eat/${randomIntFromInterval(1, 4)}.flac`,
-									isGlobal: false,
-									position: creature.position,
-								})
-								fruit.drop(creature, false)
-								fruit.remove()
-							}
+							let fruit = UnstableFruit.spawnFruit(new Vector3(x, y, surface))
 							if (fruit) {
 								let fruitDespawn = setInterval(() => {
 									if (!Game.players.some((player) => Game.pointDistance3D(fruit.brick.position, player.position) < 250)) {
