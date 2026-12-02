@@ -15,7 +15,6 @@ var data = {
 	hp: 35,
 	speed: 5,
 	description: "define",
-	bloodColor: "#ff0000",
 	canBeEaten: true,
 	totalBites: 2,
 	biteRegenerateHp: 10,
