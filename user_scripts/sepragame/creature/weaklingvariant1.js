@@ -22,7 +22,6 @@ var morphData = {
 	hp: 35,
 	speed: 4,
 	sprintSpeed: 7,
-	respawnEnergy: 100,
 	description: "temp description chnage this now",
 	characterModelOffsets: {
 		mouth: {
@@ -34,8 +33,6 @@ var morphData = {
 			y: 1.2,
 		},
 	},
-	finished: false,
-	usableAttacks: 1,
 	showInSelector: true,
 	stepSound: "claw",
 	class: "creature",

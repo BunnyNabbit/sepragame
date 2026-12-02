@@ -45,7 +45,6 @@ var data = {
 			y: 4,
 		},
 	},
-	finished: false,
 	showInSelector: true,
 	botType: "normal",
 	stepSound: "claw",

@@ -40,7 +40,6 @@ var data = {
 			y: 3,
 		},
 	},
-	finished: false,
 	showInSelector: true,
 	botType: "normal",
 	stepSound: "claw",

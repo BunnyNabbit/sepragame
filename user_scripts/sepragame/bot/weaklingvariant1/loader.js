@@ -29,7 +29,6 @@ var data = {
 			y: 1.2,
 		},
 	},
-	finished: false,
 	showInSelector: true,
 	botType: "scared",
 	stepSound: "flat",

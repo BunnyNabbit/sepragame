@@ -44,7 +44,6 @@ var data = {
 			y: 2,
 		},
 	},
-	finished: false,
 	showInSelector: true,
 	botType: "scared",
 	stepSound: "flat",

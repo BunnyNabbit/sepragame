@@ -81,7 +81,6 @@ var morphData = {
 	hp: 65,
 	speed: 5,
 	sprintSpeed: 8, // Speed when sprinting, should be higher than speed
-	respawnEnergy: 100,
 	description: "replace this desctipton with something else", // not used
 	characterModelOffsets: {
 		mouth: {
@@ -95,8 +94,6 @@ var morphData = {
 			y: 1.4,
 		},
 	},
-	finished: false, // unused
-	usableAttacks: 1, // unused
 	showInSelector: true, // Should creature appear in selector?
 	stepSound: "claw", // Which pack of step sounds will be used? "claw" or "flaw"
 	class: "creature", // "creature" for regular use. Other types exist to exclude from.

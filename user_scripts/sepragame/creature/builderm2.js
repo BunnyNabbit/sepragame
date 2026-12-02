@@ -18,7 +18,6 @@ var morphData = {
 	hp: 10000,
 	speed: 5,
 	sprintSpeed: 20,
-	respawnEnergy: 100,
 	description: "This is a description! Nothing much to see here.",
 	characterModelOffsets: {
 		mouth: {
@@ -26,8 +25,6 @@ var morphData = {
 			y: 0,
 		},
 	},
-	finished: false,
-	usableAttacks: 5,
 	showInSelector: false,
 	stepSound: "claw",
 	class: "builder",
