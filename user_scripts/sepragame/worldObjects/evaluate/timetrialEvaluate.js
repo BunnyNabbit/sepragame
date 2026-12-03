@@ -1,5 +1,3 @@
-const constants = require("../../constants.js")
-
 function randomIntFromInterval(min, max) {
 	return Math.floor(Math.random() * (max - min + 1) + min)
 }
@@ -153,7 +151,7 @@ module.exports = function evaluateObject(timeTrialObject, player) {
 						player.message("\\c6TIME TRIAL COMPLETE")
 						player.message(`Seconds: ${score}`)
 						Game.messageAll(`${player.username} completed \"${timeTrialObject.name}\" in ${score} seconds`)
-						if (constants.discordEnabled) bot.channels.get(channel).send(`${player.username} ${player.currentCreature.discordEmoji} completed \"${timeTrialObject.name}\" in ${score} seconds`)
+						if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${player.username} ${player.currentCreature.discordEmoji} completed \"${timeTrialObject.name}\" in ${score} seconds`)
 						player.timetrial = null
 						reuseHandler.deleteBrick(player.checkPointFruit)
 						player.keyPrompt = null

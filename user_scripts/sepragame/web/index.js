@@ -1,6 +1,5 @@
 let initBot = require("./botInit")
 const filter = require("../chat/index.js")
-const constants = require("../constants.js")
 
 socketio = io // https://socket.io/
 
@@ -272,14 +271,14 @@ async function init(io) {
 							if (remark === true) {
 								// Boolean = slient
 								playerImpostor.message(`\\c7${removeTextFormatting(playerImpostor.username)}\\c1:\\c0 ` + message)
-								if (constants.discordEnabled) disBot.channels.get(channel).send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
+								if (Game.serverSettings.discordEnabled) disBot.channels.get(channel).send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
 								messageAllExcept(`\\c7${removeTextFormatting(playerImpostor.username)}\\c1:\\c0 ` + swearReplacement, playerImpostor)
 								return
 							}
 							message = removeTextFormatting(message)
 							playerImpostor.message(`\\c2${playerImpostor.username}: ${message}`)
 
-							if (constants.discordEnabled) disBot.channels.get(channel).send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
+							if (Game.serverSettings.discordEnabled) disBot.channels.get(channel).send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
 							Game.messageAll(`\\c7${removeTextFormatting(playerImpostor.username)}\\c1:\\c0 ` + swearReplacement)
 							return playerImpostor.message("Don't swear! Your message has not been sent.")
 						}

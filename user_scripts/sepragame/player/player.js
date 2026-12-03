@@ -1,11 +1,10 @@
 const initVars = require("./initPlayer.js")
 const filter = require("../chat/index.js")
-const constants = require("../constants.js")
 
 Game.on("playerJoin", async (p) => {
 	initVars(p)
 
-	if (constants.discordEnabled) bot.channels.get(channel).send(`${p.username} joined ${gameName}`)
+	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${p.username} joined ${gameName}`)
 
 	p.socketio.emit("changecamera", "selector")
 
@@ -703,14 +702,8 @@ Game.on("playerLeave", (p) => {
 		console.log(error)
 	}
 
-	if (constants.discordEnabled) bot.channels.get(channel).send(`${p.username} left ${gameName}`)
+	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${p.username} left ${gameName}`)
 })
-
-function messageAllExcept(message, player) {
-	Game.players.forEach((other) => {
-		if (player !== other) other.message(message)
-	})
-}
 
 const colorcodeRegex = /\\c[0-9]/g
 const hexcodeRegex = /(\[#[0-9a-fA-F]{6}\])/g
@@ -727,7 +720,7 @@ function removeTextFormatting(str) {
 }
 
 Game.on("chatted", (caller, msg) => {
-	if (constants.discordEnabled) bot.channels.get(channel).send(`${gameName} | ${caller.currentCreature.discordEmoji} ${caller.username}: ${msg}`)
+	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${gameName} | ${caller.currentCreature.discordEmoji} ${caller.username}: ${msg}`)
 })
 
 bot.on("message", async (message) => {
@@ -736,7 +729,7 @@ bot.on("message", async (message) => {
 		if (message.author.bot) return
 		if (filter.isSwear(message.content)) {
 			if (Game.serverSettings.sepraType !== "regular") return
-			if (constants.discordEnabled) {
+			if (Game.serverSettings.discordEnabled) {
 				bot.channels.get(channel).send("**Don't swear! Your message has not been sent.**")
 				return
 			}
