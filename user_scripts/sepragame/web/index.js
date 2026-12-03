@@ -271,14 +271,22 @@ async function init(io) {
 							if (remark === true) {
 								// Boolean = slient
 								playerImpostor.message(`\\c7${removeTextFormatting(playerImpostor.username)}\\c1:\\c0 ` + message)
-								if (Game.serverSettings.discordEnabled) disBot.channels.get(channel).send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
+								if (Game.serverSettings.discordEnabled) {
+									disBot.channels.fetch(channel).then((guildChannel) => {
+										guildChannel.send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
+									})
+								}
 								messageAllExcept(`\\c7${removeTextFormatting(playerImpostor.username)}\\c1:\\c0 ` + swearReplacement, playerImpostor)
 								return
 							}
 							message = removeTextFormatting(message)
 							playerImpostor.message(`\\c2${playerImpostor.username}: ${message}`)
 
-							if (Game.serverSettings.discordEnabled) disBot.channels.get(channel).send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
+							if (Game.serverSettings.discordEnabled) {
+								disBot.channels.fetch(channel).then((guildChannel) => {
+									guildChannel.send(`${gameName} | ${playerImpostor.currentCreature.discordEmoji} ${playerImpostor.username}: ${swearReplacement}`)
+								})
+							}
 							Game.messageAll(`\\c7${removeTextFormatting(playerImpostor.username)}\\c1:\\c0 ` + swearReplacement)
 							return playerImpostor.message("Don't swear! Your message has not been sent.")
 						}

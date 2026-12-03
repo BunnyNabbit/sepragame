@@ -4,7 +4,11 @@ const filter = require("../chat/index.js")
 Game.on("playerJoin", async (p) => {
 	initVars(p)
 
-	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${p.username} joined ${gameName}`)
+	if (Game.serverSettings.discordEnabled) {
+		bot.channels.fetch(channel).then((guildChannel) => {
+			guildChannel.send(`${p.username} joined ${gameName}`)
+		})
+	}
 
 	p.socketio.emit("changecamera", "selector")
 
@@ -702,13 +706,21 @@ Game.on("playerLeave", (p) => {
 		console.log(error)
 	}
 
-	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${p.username} left ${gameName}`)
+	if (Game.serverSettings.discordEnabled) {
+		bot.channels.fetch(channel).then((guildChannel) => {
+			guildChannel.send(`${p.username} left ${gameName}`)
+		})
+	}
 })
 
 swearReplacements = ["*utterance*", "*screeches*", "*murrs*", "*caws*", "I am very silly."]
 
 Game.on("chatted", (caller, msg) => {
-	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${gameName} | ${caller.currentCreature.discordEmoji} ${caller.username}: ${msg}`)
+	if (Game.serverSettings.discordEnabled) {
+		bot.channels.fetch(channel).then((guildChannel) => {
+			guildChannel.send(`${gameName} | ${caller.currentCreature.discordEmoji} ${caller.username}: ${msg}`)
+		})
+	}
 })
 
 bot.on("message", async (message) => {
@@ -718,7 +730,9 @@ bot.on("message", async (message) => {
 		if (filter.isSwear(message.content)) {
 			if (Game.serverSettings.sepraType !== "regular") return
 			if (Game.serverSettings.discordEnabled) {
-				bot.channels.get(channel).send("**Don't swear! Your message has not been sent.**")
+				bot.channels.fetch(channel).then((guildChannel) => {
+					guildChannel.send("**Don't swear! Your message has not been sent.**")
+				})
 				return
 			}
 		} else {

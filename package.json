@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "chunked-vox": "^1.0.0",
-    "discord.js": "^11.5.1",
+    "discord.js": "^12.5.3",
     "express": "^4.17.2",
     "mongojs": "^3.1.0",
     "ndarray": "^1.0.19",

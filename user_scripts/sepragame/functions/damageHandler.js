@@ -26,7 +26,10 @@ function damageHandler(vit, attacker, attack, damage) {
 			})
 			if (vit.isBot == false) {
 				Game.messageAll(`\\c6${attack.killMessage.replace("(killer)", attacker.username).replace("(victim)", vit.username)}`)
-				if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${attacker.currentCreature.discordEmoji} ${attacker.username} ${attack.discordEmoji} ${vit.currentCreature.discordEmoji} ${vit.username}`)
+				if (Game.serverSettings.discordEnabled)
+					bot.channels.fetch(channel).then((guildChannel) => {
+						guildChannel.send(`${attacker.currentCreature.discordEmoji} ${attacker.username} ${attack.discordEmoji} ${vit.currentCreature.discordEmoji} ${vit.username}`)
+					})
 			}
 		}
 	}
