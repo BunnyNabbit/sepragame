@@ -705,19 +705,7 @@ Game.on("playerLeave", (p) => {
 	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${p.username} left ${gameName}`)
 })
 
-const colorcodeRegex = /\\c[0-9]/g
-const hexcodeRegex = /(\[#[0-9a-fA-F]{6}\])/g
-const internalcodeRegex = /<color:[0-9A-F]{6}>/g
-const rateLimit = new Set()
-
 swearReplacements = ["*utterance*", "*screeches*", "*murrs*", "*caws*", "I am very silly."]
-
-function removeTextFormatting(str) {
-	str = str.replace(colorcodeRegex, "")
-	str = str.replace(hexcodeRegex, "")
-	str = str.replace(internalcodeRegex, "")
-	return str
-}
 
 Game.on("chatted", (caller, msg) => {
 	if (Game.serverSettings.discordEnabled) bot.channels.get(channel).send(`${gameName} | ${caller.currentCreature.discordEmoji} ${caller.username}: ${msg}`)
