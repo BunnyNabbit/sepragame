@@ -13,6 +13,7 @@ nh.startServer({
 	// Discord bot
 	botChannel: "",
 	botToken: null,
+	discordEnabled: false,
 
 	scripts: "./user_scripts",
 	map: "lobby.brk",
