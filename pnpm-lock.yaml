@@ -1152,8 +1152,8 @@ packages:
   write-file-atomic@2.4.3:
     resolution: {integrity: sha512-GaETH5wwsX+GcnzhPgKcKjJ6M2Cq3/iZp1WyY/X1CSqrW+jVNM9Y7D8EC2sM4ZG/V8wZlSniJnCKWPmBYAucRQ==}
 
-  ws@6.2.2:
-    resolution: {integrity: sha512-zmhltoSR8u1cnDsD43TX59mzoMZsLKqUweyYBAIvTngR3shc0W6aOZylZmq/7hqyVxPdi+5Ud2QInblgyE72fw==}
+  ws@6.2.7:
+    resolution: {integrity: sha512-Zf1UJBlTF9DUHCi6LG990YXwa3modcX6VsSQbZPzdp45f5aqSVmzMFJL+SliIpb4M719yQGYIw5D3CKYEmmB3g==}
     peerDependencies:
       bufferutil: ^4.0.1
       utf-8-validate: ^5.0.2
@@ -1515,7 +1515,7 @@ snapshots:
       prism-media: 0.0.3
       snekfetch: 3.6.4
       tweetnacl: 1.0.3
-      ws: 6.2.2
+      ws: 6.2.7
     transitivePeerDependencies:
       - utf-8-validate
 
@@ -2429,7 +2429,7 @@ snapshots:
       imurmurhash: 0.1.4
       signal-exit: 3.0.3
 
-  ws@6.2.2:
+  ws@6.2.7:
     dependencies:
       async-limiter: 1.0.1
 
