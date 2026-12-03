@@ -102,7 +102,7 @@ function init(VM_GLOBALS) {
 	inBlock = require("./functions/inBlock.js") // Check if position is inside non-air block
 	getBlockType = require("./functions/getBlockType.js") // Get block type on position
 	errorHandler = noop
-	testForHit = require("./functions/testForHit.js")
+	testForHit = require("./functions/testforHit.js")
 	damageHandler = require("./functions/damageHandler.js")
 	characterAnimate = require("./functions/characterAnimate.js")
 	botManager = require("./bot/botManager.js")
