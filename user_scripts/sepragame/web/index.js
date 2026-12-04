@@ -99,7 +99,7 @@ async function init(io) {
 		socket.emit("netId", socket.netId)
 		console.log(`socket is ${socket.netId}`)
 
-		let playerImpostor = new Bot("Browser Player")
+		let playerImpostor = new Bot("")
 		playerImpostor.position = new Vector3(0, 0, -8)
 
 		initBot(playerImpostor)

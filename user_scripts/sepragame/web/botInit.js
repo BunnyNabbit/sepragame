@@ -39,7 +39,7 @@ function init(playerImpostor) {
 	playerImpostor.health = 100
 	playerImpostor.maxHealth = 100
 	playerImpostor.netId = randomIntFromInterval(1000, 9999)
-	playerImpostor.username = `Browser Player ${playerImpostor.netId}`
+	playerImpostor.username = `Player ${playerImpostor.netId}`
 	playerImpostor.userId = randomIntFromInterval(1000, 99999)
 	playerImpostor.score = 0
 	playerImpostor.membershipType = 1
