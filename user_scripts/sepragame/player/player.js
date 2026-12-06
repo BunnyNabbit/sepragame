@@ -681,7 +681,7 @@ Game.on("playerJoin", async (p) => {
 	}, 1000)
 })
 
-const fs = require("fs")
+const fs = require("node:fs")
 const SmartBuffer = require("smart-buffer").SmartBuffer
 Game.on("playerLeave", (p) => {
 	if (p.holdingObject) p.holdingObject.drop(p) // Drop any item

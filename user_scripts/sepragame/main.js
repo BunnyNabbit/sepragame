@@ -48,13 +48,13 @@ function init(VM_GLOBALS) {
 	ndarray = require("ndarray")
 	app = express()
 	app.use("/", express.static(require("path").join(__dirname, "/web/static")))
-	http = require("http").Server(app)
+	http = require("node:http").Server(app)
 	//console.log(io)
 	let path = "/socket.io"
 	io = require("socket.io")(http, {
 		path: path,
 	})
-	fs = require("fs")
+	fs = require("node:fs")
 
 	// Discord.js
 	bot = new Discord.Client({ disableEveryone: true })
@@ -64,7 +64,7 @@ function init(VM_GLOBALS) {
 	channel = Game.serverSettings.botChannel
 	bot.on("error", console.error)
 
-	EventEmitter = require("events")
+	EventEmitter = require("node:events")
 	// Classes
 	Tickable = require("./class/tickable.js")
 	Reflector = require("./class/reflector.js")
