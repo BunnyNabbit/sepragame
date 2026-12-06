@@ -19,17 +19,6 @@ function formatHex(input) {
 
 	return input
 }
-function removeTextFormatting(str) {
-	// TODO: Move function and regex
-	str = str.replace(colorcodeRegex, "")
-	str = str.replace(hexcodeRegex, "")
-	str = str.replace(internalcodeRegex, "")
-	return str
-}
-
-const colorcodeRegex = /\\c[0-9]/g
-const hexcodeRegex = /(\[#[0-9a-fA-F]{6}\])/g
-const internalcodeRegex = /<color:[0-9A-F]{6}>/g
 
 // Web client: Put all the functions and variables into a node-hill Bot to mock a node-hill Player
 function init(playerImpostor) {
@@ -72,7 +61,6 @@ function init(playerImpostor) {
 	playerImpostor.inventory = []
 
 	playerImpostor.message = function (msg) {
-		if (removeTextFormatting(msg) === "[V2]: This server uses Cheats' V2 Commands.") return
 		playerImpostor.socketio.emit("chat", formatHex(msg))
 	}
 
