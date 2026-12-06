@@ -786,6 +786,7 @@ Game.command("rtp", async (p, msg) => {
 	)
 })
 const spiral = require("spiralloop")
+const path = require("node:path")
 
 async function renderAround(player) {
 	if (player.lastChunk.x !== Math.floor(player.plchunkx / 2) || player.lastChunk.y !== Math.floor(player.plchunky / 2) || Math.floor(player.lastChunk.z / 2) !== player.plchunkz) {
@@ -1379,7 +1380,7 @@ Game.command("loadmesh", async (player, msg) => {
 					player.loadedPrefab = null // It's async, let's be safe
 					player.deleteBricksWeb(player.loadedPrefabBricks) // Delete bricks
 				}
-				player.loadedPrefab = new VoxReader(fs.readFileSync(`./voxels/${msg}.vox`)) // FIXME: It is important to clean input!
+				player.loadedPrefab = new VoxReader(fs.readFileSync(`./voxels/${path.basename(`${msg}.vox`)}`))
 				player.loadedPrefabBricks = await brickMesher(player.loadedPrefab)
 				player.loadedPrefabPosition = new Vector3(player.selectorBrick.position.x / 4, player.selectorBrick.position.y / 4, player.selectorBrick.position.z / 4)
 				player.loadedPrefabBricks.forEach((brick) => {
