@@ -25,7 +25,7 @@ importers:
         version: 1.0.19
       node-hill:
         specifier: ^12.1.18
-        version: 12.1.18
+        version: 12.1.18(debug@4.4.3(supports-color@6.1.0))
       smart-buffer:
         specifier: ^4.2.0
         version: 4.2.0
@@ -258,8 +258,8 @@ packages:
     resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==}
     engines: {node: '>=6'}
 
-  centra@2.5.0:
-    resolution: {integrity: sha512-CnSF1HD8vOOgNbE4P2fZEhdhfAohvpcF3DSdSvEcSHDAZvr+Xfw73isT8SXJJc3VMBqSwjXhr29/ikHUgFcypg==}
+  centra@2.7.0:
+    resolution: {integrity: sha512-PbFMgMSrmgx6uxCdm57RUos9Tc3fclMvhLSATYN39XsDV29B89zZ3KA89jmY0vwSGazyU+uerqwa6t+KaodPcg==}
 
   chalk@2.4.2:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
@@ -473,6 +473,15 @@ packages:
   find-up@3.0.0:
     resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==}
     engines: {node: '>=6'}
+
+  follow-redirects@1.16.3:
+    resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
+    engines: {node: '>=4.0'}
+    peerDependencies:
+      debug: '*'
+    peerDependenciesMeta:
+      debug:
+        optional: true
 
   foreground-child@1.5.6:
     resolution: {integrity: sha512-3TOY+4TKV0Ml83PXJQY+JFQaHNV38lzQDIzzXYg1kWdBLenGgoZhAs0CKgzI31vi2pWEpQMq/Yi4bpKwCPkw7g==}
@@ -910,8 +919,8 @@ packages:
     resolution: {integrity: sha512-T2ZUsdZFHgA3u4e5PfPbjd7HDDpxPnQb5jN0SrDsjNSuVXHJqtwTnWqG0B1jZrgmJ/7lj1EmVIByWt1gxGkWvg==}
     engines: {node: '>=4'}
 
-  phin@3.6.1:
-    resolution: {integrity: sha512-ubcFKk2jRr2WUJEh+QpMkCgOQansJDuIShKbsjpejeyI/aOMLrAf0TaisbMjKwTq9CsypFFJqUaN9ZSRmBJLPw==}
+  phin@3.7.1:
+    resolution: {integrity: sha512-GEazpTWwTZaEQ9RhL7Nyz0WwqilbqgLahDM3D0hxWwmVDI52nXEybHqiN6/elwpkJBhcuj+WbBu+QfT0uhPGfQ==}
     engines: {node: '>= 8'}
     deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
@@ -1532,7 +1541,11 @@ snapshots:
 
   camelcase@5.3.1: {}
 
-  centra@2.5.0: {}
+  centra@2.7.0(debug@4.4.3(supports-color@6.1.0)):
+    dependencies:
+      follow-redirects: 1.16.3(debug@4.4.3(supports-color@6.1.0))
+    transitivePeerDependencies:
+      - debug
 
   chalk@2.4.2:
     dependencies:
@@ -1777,6 +1790,10 @@ snapshots:
   find-up@3.0.0:
     dependencies:
       locate-path: 3.0.0
+
+  follow-redirects@1.16.3(debug@4.4.3(supports-color@6.1.0)):
+    optionalDependencies:
+      debug: 4.4.3(supports-color@6.1.0)
 
   foreground-child@1.5.6:
     dependencies:
@@ -2205,14 +2222,16 @@ snapshots:
     dependencies:
       whatwg-url: 5.0.0
 
-  node-hill@12.1.18:
+  node-hill@12.1.18(debug@4.4.3(supports-color@6.1.0)):
     dependencies:
       glob: 7.2.0
       nh-admin: 1.0.1
       nh-bundle: 1.4.6
-      phin: 3.6.1
+      phin: 3.7.1(debug@4.4.3(supports-color@6.1.0))
       smart-buffer: 4.2.0
       vm2: 3.9.5
+    transitivePeerDependencies:
+      - debug
 
   normalize-package-data@2.5.0:
     dependencies:
@@ -2307,9 +2326,11 @@ snapshots:
     dependencies:
       pify: 3.0.0
 
-  phin@3.6.1:
+  phin@3.7.1(debug@4.4.3(supports-color@6.1.0)):
     dependencies:
-      centra: 2.5.0
+      centra: 2.7.0(debug@4.4.3(supports-color@6.1.0))
+    transitivePeerDependencies:
+      - debug
 
   picocolors@1.1.0: {}
 
