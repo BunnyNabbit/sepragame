@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       chunked-vox:
-        specifier: ^1.0.0
-        version: 1.0.0
+        specifier: ^1.1.1
+        version: 1.1.1
       discord.js:
         specifier: ^12.5.3
         version: 12.5.3
@@ -268,8 +268,9 @@ packages:
   character-entities@2.0.2:
     resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
 
-  chunked-vox@1.0.0:
-    resolution: {integrity: sha512-y51p00p/FB60fHmamaGi+mWy4PrTenvH2N7P9J1aOmjgcvUDEYsNGeAWKjmd/tJUFpITFD+bpENLjptAodfzvw==}
+  chunked-vox@1.1.1:
+    resolution: {integrity: sha512-+86iy3vHjx6/XcjGC/75BwAhCwuzd4oe9YcbJJCFO+1lfSD9TE6vdPnkEw47raekniyNbOEBCClY28zZhDwC+w==}
+    engines: {node: '>=18'}
 
   cliui@5.0.0:
     resolution: {integrity: sha512-PYeGSEmmHM6zvoef2w8TPzlrnNpXIjTipYK780YswmIP9vjxmd6Y2a3CB2Ks6/AU8NHjZugXvo8w3oWM2qnwXA==}
@@ -1542,7 +1543,7 @@ snapshots:
 
   character-entities@2.0.2: {}
 
-  chunked-vox@1.0.0:
+  chunked-vox@1.1.1:
     dependencies:
       ndarray: 1.0.19
       smart-buffer: 4.2.0
